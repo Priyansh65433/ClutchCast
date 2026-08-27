@@ -144,7 +144,7 @@ export default function Hero({ nightMode }) {
   return (
     <section id="home" aria-label="Hero" style={{ background: bg, paddingTop: '7rem', minHeight: '100vh', display: 'flex', alignItems: 'center', transition: 'background 0.4s' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto', width: '100%', padding: '16px clamp(16px,3vw,40px)' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.65fr', gap: 'clamp(32px,4vw,56px)', alignItems: 'center' }}>
+        <div className="hero-grid">
 
           {/* ════ LEFT — Massive condensed headline ════ */}
           <div>
@@ -226,7 +226,7 @@ export default function Hero({ nightMode }) {
           </div>
 
           {/* ════ RIGHT — ProductStory (device mockup) ════ */}
-          <div style={{ display: 'flex', flexDirection: 'column', minHeight: '520px' }}>
+          <div className="product-story-wrapper">
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
               <ProductStory />
             </div>

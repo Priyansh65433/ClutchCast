@@ -76,7 +76,7 @@ export default function ProblemSolution({ nightMode }) {
       <section id="product" ref={solRef} style={{ background: nightMode ? '#0a0808' : C.canvas, transition:'background 0.4s' }}>
         <div style={{ maxWidth:'1200px', margin:'0 auto', padding:'clamp(56px,8vw,96px) clamp(16px,3vw,40px)' }}>
           {/* Left-right split header */}
-          <div style={{ display:'grid', gridTemplateColumns:'clamp(220px,35%,380px) 1fr', gap:'clamp(32px,6vw,80px)', alignItems:'end', marginBottom:'48px', opacity:solInView?1:0, transition:'opacity 0.5s' }}>
+          <div className="split-header" style={{ opacity:solInView?1:0, transition:'opacity 0.5s' }}>
             <div>
               <MintTag label="THE SOLUTION" />
               <h2 style={{ fontFamily:'var(--font-display)', fontSize:'clamp(48px,7vw,80px)', fontWeight:700, lineHeight:0.9, letterSpacing:'-0.03em', textTransform:'uppercase', color: nightMode?'#fff':C.ink, margin:'24px 0 0' }}>

@@ -57,8 +57,7 @@ export default function Navbar({ nightMode, onToggleNight }) {
           background: pillBg,
           borderRadius: '48px',
           padding: '10px 8px',
-          display: 'flex', alignItems: 'center', gap: '4px',
-          boxShadow: nightMode ? 'none' : 'none',
+          alignItems: 'center', gap: '4px',
           border: nightMode ? '1px solid rgba(255,255,255,0.08)' : 'none',
         }}>
           {links.map((l, i) => (
@@ -78,7 +77,7 @@ export default function Navbar({ nightMode, onToggleNight }) {
         </nav>
 
         {/* ── Desktop right: night toggle + CTA ── */}
-        <div className="hidden md:flex" style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
+        <div className="hidden md:flex" style={{ alignItems: 'center', gap: '12px', flexShrink: 0 }}>
           {/* Night mode toggle */}
           <button onClick={onToggleNight} aria-label="Toggle theme" style={{
             width: '38px', height: '38px', borderRadius: '50%',

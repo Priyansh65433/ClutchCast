@@ -51,7 +51,7 @@ export default function HowItWorks({ nightMode }) {
       <div style={{ maxWidth:'1200px', margin:'0 auto', padding:'clamp(56px,8vw,96px) clamp(16px,3vw,40px)' }}>
 
         {/* Section header — split layout */}
-        <div style={{ display:'grid', gridTemplateColumns:'clamp(220px,35%,380px) 1fr', gap:'clamp(32px,6vw,80px)', alignItems:'end', marginBottom:'48px', opacity:inView?1:0, transition:'opacity 0.5s' }}>
+        <div className="split-header" style={{ opacity:inView?1:0, transition:'opacity 0.5s' }}>
           <div>
             <span style={{ display:'inline-block', background:C.mint, color:C.ink, fontFamily:'var(--font-mono)', fontSize:'12px', letterSpacing:'-0.36px', padding:'4px 16px', borderRadius:'64px' }}>HOW IT WORKS</span>
             <h2 style={{ fontFamily:'var(--font-display)', fontSize:'clamp(48px,7vw,80px)', fontWeight:700, lineHeight:0.9, letterSpacing:'-0.03em', textTransform:'uppercase', color:'#ffffff', margin:'24px 0 0' }}>
