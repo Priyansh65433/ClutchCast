@@ -1,104 +1,129 @@
 import { useEffect, useRef, useState } from 'react'
-import { Video, ScanEye, Brain, MessageSquareText, Volume2, LayoutPanelTop, RefreshCcw } from 'lucide-react'
 
-const C = {
-  paper:    '#ebebE7',
-  panel:    '#d8d8d2',
-  card:     '#ffffff',
-  ink:      '#0a0a0a',
-  slate:    '#4a4a44',
-  smoke:    '#8c8c86',
-  volt:     '#bdff23',
-  blue:     '#4169e1',
-  green:    '#5c9c48',
-  night:    '#0f0f0d',
-  nightcard:'#1c1c18',
+function useReveal() {
+  const ref = useRef(null)
+  const [vis, setVis] = useState(false)
+  useEffect(() => {
+    const el = ref.current; if (!el) return
+    const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVis(true); ob.disconnect() } }, { threshold: 0.04 })
+    ob.observe(el)
+    return () => ob.disconnect()
+  }, [])
+  return [ref, vis]
 }
-
-function useInView(t=0.05){const ref=useRef(null);const[v,setV]=useState(false);useEffect(()=>{const el=ref.current;if(!el)return;const o=new IntersectionObserver(([e])=>{if(e.isIntersecting)setV(true)},{threshold:t});o.observe(el);return()=>o.disconnect()},[t]);return[ref,v]}
 
 const STEPS = [
-  { num:'01', Icon:Video,              title:'CAPTURE THE LIVE STREAM',   body:'ClutchCast connects to your OBS or RTMP stream in one click — no screen capture agent, no game client hook. It reads the same frames your viewers see.' },
-  { num:'02', Icon:ScanEye,            title:'VISUAL EVENT DETECTION',    body:'Computer vision scans every frame in real time: kill feeds, knock indicators, zone timers, vehicle movements, squad wipes, headshot indicators.' },
-  { num:'03', Icon:Brain,              title:'CONTEXT & NARRATIVE LAYER', body:'A context model tracks match state — squad count, zone progression, kill streaks, momentum — commentary never repeats, always feels aware.' },
-  { num:'04', Icon:MessageSquareText,  title:'COMMENTARY GENERATION',     body:'BGMI-trained LLM generates contextual voice lines: map callouts, clutch hype, zone warnings — phrased like a real caster, not a bot.' },
-  { num:'05', Icon:Volume2,            title:'TEXT-TO-SPEECH',            body:'High-fidelity TTS converts each line to natural-sounding audio with emotion-matched pacing — excited on clutches, urgent on zone, calm on rotations.' },
-  { num:'06', Icon:LayoutPanelTop,     title:'OVERLAY & DELIVERY',        body:'Audio routes to your phone speaker, OBS overlay, observer monitor, or arena LED display — simultaneously, with sub-second latency.' },
-  { num:'07', Icon:RefreshCcw,         title:'MONITORING & FEEDBACK',     body:'ClutchCast tracks detection accuracy, viewer retention signals, and commentary relevance. The model self-improves across sessions automatically.' },
+  {
+    n: '01',
+    head: 'Connect your stream.',
+    body: 'Link ClutchCast to your OBS or RTMP output in under 60 seconds. One URL, no plugins, no game client hooks.',
+  },
+  {
+    n: '02',
+    head: 'AI watches every frame.',
+    body: 'Computer vision processes your live video: kill feeds, zone timers, knock indicators, vehicle movements, squad wipes — all detected in real time.',
+  },
+  {
+    n: '03',
+    head: 'Context engine tracks the match.',
+    body: 'A stateful model follows squad count, zone progression, kill streaks, and match momentum — so commentary never repeats and always feels aware.',
+  },
+  {
+    n: '04',
+    head: 'Language model generates the line.',
+    body: 'A BGMI-trained LLM writes the commentary: map callouts, clutch hype, zone warnings — voiced like a real caster, not a robot reading coordinates.',
+  },
+  {
+    n: '05',
+    head: 'Audio arrives on your device.',
+    body: 'High-fidelity TTS with emotion-matched pacing delivers to your phone, OBS overlay, observer monitor, or arena LED display in under three seconds.',
+  },
 ]
 
-function StepCard({ step, i, inView, nightMode }) {
-  const d = `${i * 0.06}s`
-  const bg = nightMode ? C.nightcard : C.card
-  const tc = nightMode ? '#ffffff' : C.ink
-  const bc = nightMode ? 'rgba(255,255,255,0.50)' : C.slate
-  const nc = nightMode ? 'rgba(255,255,255,0.25)' : C.smoke
-  return (
-    <div style={{
-      background: bg, borderRadius:'20px', padding:'24px',
-      opacity:inView?1:0, transform:inView?'translateY(0)':'translateY(18px)',
-      transition:`opacity 0.5s ease ${d}, transform 0.5s ease ${d}`,
-      position: 'relative', overflow: 'hidden',
-    }}>
-      {/* Large ghost step number */}
-      <span style={{ position:'absolute', top:'-8px', right:'16px', fontFamily:'var(--font-display)', fontSize:'80px', fontWeight:400, color:'rgba(0,0,0,0.04)', userSelect:'none', lineHeight:1 }}>
-        {step.num}
-      </span>
-      {/* Small mono label */}
-      <span style={{ fontFamily:'var(--font-mono)', fontSize:'11px', letterSpacing:'0.08em', color:nc, display:'block', marginBottom:'14px' }}>{step.num}</span>
-      {/* Icon circle */}
-      <div style={{ width:'40px', height:'40px', borderRadius:'50%', background:'rgba(65,105,225,0.10)', display:'flex', alignItems:'center', justifyContent:'center', marginBottom:'14px' }}>
-        <step.Icon size={18} color={C.blue} strokeWidth={1.8} />
-      </div>
-      <h3 style={{ fontFamily:'var(--font-display)', fontSize:'22px', fontWeight:400, lineHeight:1.1, textTransform:'uppercase', color:tc, margin:'0 0 10px' }}>{step.title}</h3>
-      <p style={{ fontFamily:'var(--font-sans)', fontSize:'13px', fontWeight:400, color:bc, lineHeight:1.6, margin:0 }}>{step.body}</p>
-    </div>
-  )
-}
-
-export default function HowItWorks({ nightMode }) {
-  const [ref, inView] = useInView()
-
-  const pageBg    = nightMode ? '#0a0a08' : C.paper
-  const headColor = nightMode ? '#ffffff' : C.ink
-  const subColor  = nightMode ? 'rgba(255,255,255,0.55)' : C.slate
+export default function HowItWorks() {
+  const [ref, vis] = useReveal()
 
   return (
-    <section id="how-it-works" ref={ref} style={{ background: pageBg, transition:'background 0.4s' }}>
-      <div style={{ maxWidth:'1200px', margin:'0 auto', padding:'clamp(56px,8vw,96px) clamp(16px,3vw,40px)' }}>
+    <section id="how-it-works" style={{ background: 'var(--surface)' }}>
+      <div className="wrap sec" ref={ref}>
 
-        {/* Section header — split */}
-        <div className="split-header" style={{ opacity:inView?1:0, transition:'opacity 0.5s' }}>
-          <div>
-            <span style={{ display:'inline-block', background:C.volt, color:C.ink, fontFamily:'var(--font-mono)', fontSize:'11px', letterSpacing:'0.08em', padding:'4px 14px', borderRadius:'999px' }}>HOW IT WORKS</span>
-            <h2 style={{ fontFamily:'var(--font-display)', fontSize:'clamp(40px,6vw,68px)', fontWeight:400, lineHeight:0.92, textTransform:'uppercase', color:headColor, margin:'20px 0 0' }}>
-              SEVEN<br />STEPS.<br />ZERO<br />FRICTION.
+        {/* Header */}
+        <div style={{ marginBottom: '64px', opacity: vis ? 1 : 0, transform: vis ? 'none' : 'translateY(20px)', transition: 'opacity 0.55s, transform 0.55s' }}>
+          <span style={{ fontFamily: 'var(--font)', fontSize: '12px', fontWeight: 'var(--fw-r)', color: 'var(--t3)', letterSpacing: '0.10em', textTransform: 'uppercase', display: 'block', marginBottom: '16px' }}>
+            How it works
+          </span>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(24px,5vw,80px)', alignItems: 'end' }}>
+            <h2 style={{ fontFamily: 'var(--font)', fontSize: 'var(--fs-xl)', fontWeight: 'var(--fw-b)', lineHeight: 1.0, letterSpacing: '-0.03em', color: 'var(--t1)', margin: 0, overflowWrap: 'anywhere', minWidth: 0 }}>
+              Five steps.<br />Zero friction.
             </h2>
+            <p style={{ fontFamily: 'var(--font)', fontSize: 'var(--fs-sm)', fontWeight: 'var(--fw-r)', color: 'var(--t2)', lineHeight: 1.7, margin: 0, maxWidth: '420px' }}>
+              From a raw BGMI stream frame to a voiced, contextual commentary line — fully automatic, in under three seconds, with no manual steps required.
+            </p>
           </div>
-          <p style={{ fontFamily:'var(--font-sans)', fontSize:'clamp(15px,1.8vw,18px)', fontWeight:400, color:subColor, lineHeight:1.6, maxWidth:'480px', margin:0, alignSelf:'end' }}>
-            From a raw BGMI stream frame to a voiced,{' '}
-            <span style={{ color:C.blue }}>contextual commentary line</span>{' '}
-            — fully automatic, under{' '}
-            <span style={{ color:C.green }}>3 seconds</span>
-            , zero manual steps.
-          </p>
         </div>
 
-        {/* Step cards — white on paper bg */}
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(270px,1fr))', gap:'16px' }}>
-          {STEPS.map((step, i) => <StepCard key={step.num} step={step} i={i} inView={inView} nightMode={nightMode} />)}
+        {/* Steps */}
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          {STEPS.map((s, i) => (
+            <div key={s.n} className="step-item" style={{
+              display: 'grid',
+              gridTemplateColumns: '80px 1fr',
+              gap: '24px',
+              padding: '28px 0',
+              borderTop: '1px solid var(--bd)',
+              opacity: vis ? (1 - i * 0.06) : 0,
+              transform: vis ? 'none' : 'translateY(16px)',
+              transition: `opacity 0.55s ease ${0.08 + i * 0.08}s, transform 0.55s ease ${0.08 + i * 0.08}s`,
+              cursor: 'default',
+            }}>
+              {/* Step number */}
+              <div style={{ paddingTop: '4px' }}>
+                <span style={{ fontFamily: 'var(--font)', fontSize: 'var(--fs-md)', fontWeight: 'var(--fw-b)', color: 'var(--t3)', letterSpacing: '-0.02em' }}>
+                  {s.n}
+                </span>
+              </div>
+              {/* Content */}
+              <div>
+                <h3 style={{ fontFamily: 'var(--font)', fontSize: 'var(--fs-md)', fontWeight: 'var(--fw-b)', color: 'var(--t1)', lineHeight: 1.2, letterSpacing: '-0.02em', margin: '0 0 10px' }}>
+                  {s.head}
+                </h3>
+                <p style={{ fontFamily: 'var(--font)', fontSize: 'var(--fs-sm)', fontWeight: 'var(--fw-r)', color: 'var(--t2)', lineHeight: 1.65, margin: 0, maxWidth: '620px' }}>
+                  {s.body}
+                </p>
+              </div>
+            </div>
+          ))}
+          {/* Final border */}
+          <div style={{ borderTop: '1px solid var(--bd)' }} />
         </div>
 
-        {/* Pipeline summary bar */}
-        <div style={{ marginTop:'40px', padding:'18px 24px', background: nightMode ? 'rgba(255,255,255,0.05)' : C.panel, borderRadius:'12px', opacity:inView?1:0, transition:'opacity 0.55s ease 0.50s' }}>
-          <div style={{ display:'flex', alignItems:'center', gap:'8px', flexWrap:'wrap' }}>
-            {['STREAM CAPTURE','→','EVENT DETECTION','→','CONTEXT MODEL','→','LLM GENERATION','→','TTS VOICE','→','DEVICE OUTPUT','→','FEEDBACK LOOP'].map((s,i)=>(
-              <span key={i} style={{ fontFamily:'var(--font-mono)', fontSize:'11px', letterSpacing:'0.05em', color: s==='→' ? C.ash : (nightMode ? 'rgba(189,255,35,0.70)' : C.blue) }}>{s}</span>
+        {/* Pipeline summary */}
+        <div style={{
+          marginTop: '40px', padding: '18px 20px',
+          background: 'var(--card)', border: '1px solid var(--bd)', borderRadius: 'var(--r)',
+          opacity: vis ? 1 : 0, transition: 'opacity 0.55s ease 0.60s',
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            {['STREAM','→','DETECT','→','CONTEXT','→','GENERATE','→','VOICE','→','DELIVER'].map((s, i) => (
+              <span key={i} style={{
+                fontFamily: 'var(--font)', fontSize: '12px', fontWeight: s === '→' ? 'var(--fw-r)' : 'var(--fw-b)',
+                color: s === '→' ? 'var(--t3)' : 'var(--t2)',
+                letterSpacing: s === '→' ? 0 : '0.06em',
+              }}>{s}</span>
             ))}
           </div>
         </div>
 
       </div>
+
+      {/* Responsive */}
+      <style>{`
+        @media (max-width: 600px) {
+          #how-it-works .wrap > div:nth-child(2) > div {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </section>
   )
 }

@@ -8,53 +8,47 @@ import Footer from './components/Footer'
 
 export default function App() {
   const [nightMode, setNightMode] = useState(() => {
-    try { return localStorage.getItem('cc-night') === 'true' } catch { return false }
+    try {
+      // Default to true (dark mode) for the atmospheric theme
+      const stored = localStorage.getItem('cc-night')
+      return stored !== 'false'
+    } catch { 
+      return true 
+    }
   })
 
   function toggleNight() {
     setNightMode(n => {
-      try { localStorage.setItem('cc-night', String(!n)) } catch {}
-      return !n
+      const next = !n
+      try { localStorage.setItem('cc-night', String(next)) } catch {}
+      return next
     })
   }
 
   useEffect(() => {
-    document.body.style.background = nightMode ? '#0f0f0d' : '#ebebE7'
-    document.body.style.color = nightMode ? '#ffffff' : '#0a0a0a'
+    // Our new CSS tokens handle everything automatically when .theme-light is toggled
+    if (!nightMode) {
+      document.body.classList.add('theme-light')
+      document.documentElement.classList.add('theme-light')
+    } else {
+      document.body.classList.remove('theme-light')
+      document.documentElement.classList.remove('theme-light')
+    }
+    // Clean up hardcoded styles from previous implementations if they exist
+    document.body.style.background = ''
+    document.body.style.color = ''
   }, [nightMode])
-
-  // ── Section scroll-reveal (all sections except hero) ──
-  useEffect(() => {
-    const targets = document.querySelectorAll('section:not(#home), footer')
-    targets.forEach(el => el.classList.add('section-will-reveal'))
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('section-revealed')
-            // Keep staggered cascade by checking for children with existing transitions
-            observer.unobserve(entry.target) // once revealed, stay revealed
-          }
-        })
-      },
-      { threshold: 0.04, rootMargin: '0px 0px -48px 0px' }
-    )
-
-    targets.forEach(el => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
 
   return (
     <>
       <Navbar nightMode={nightMode} onToggleNight={toggleNight} />
       <main>
-        <Hero nightMode={nightMode} />
-        <ProblemSolution nightMode={nightMode} />
-        <HowItWorks nightMode={nightMode} />
-        <Pricing nightMode={nightMode} />
-        <Footer nightMode={nightMode} />
+        <Hero />
+        <ProblemSolution />
+        <HowItWorks />
+        <Pricing />
       </main>
+      <Footer />
     </>
   )
 }
