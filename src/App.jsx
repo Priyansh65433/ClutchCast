@@ -19,8 +19,8 @@ export default function App() {
   }
 
   useEffect(() => {
-    document.body.style.background = nightMode ? '#080608' : '#e5e5e5'
-    document.body.style.color = nightMode ? '#ffffff' : '#000000'
+    document.body.style.background = nightMode ? '#0f0f0d' : '#ebebE7'
+    document.body.style.color = nightMode ? '#ffffff' : '#0a0a0a'
   }, [nightMode])
 
   // ── Section scroll-reveal (all sections except hero) ──
